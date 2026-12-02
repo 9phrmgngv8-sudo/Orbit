@@ -1,0 +1,9 @@
+import {describe,it,expect} from 'vitest';
+import {normalizeGoogleEvent,calendarEventActive,allDayLastDate,googleScopes} from '@/lib/google-connections';
+describe('Google calendar events',()=>{
+ it('preserves Google exclusive all-day end dates',()=>{const e=normalizeGoogleEvent({id:'one',summary:'Trip',start:{date:'2026-10-21'},end:{date:'2026-10-24'}},'Personal');expect(e?.end).toBe('2026-10-24');expect(allDayLastDate('2026-10-24')).toBe('2026-10-23');});
+ it('does not show an all-day event on its exclusive end date',()=>{expect(calendarEventActive({end:'2026-10-24',allDay:true},Date.parse('2026-10-24T12:00:00Z'))).toBe(false);expect(calendarEventActive({end:'2026-10-24',allDay:true},Date.parse('2026-10-23T12:00:00Z'))).toBe(true);});
+ it('keeps timed event offsets and end timestamp unchanged',()=>{const e=normalizeGoogleEvent({id:'two',start:{dateTime:'2026-11-10T09:00:00+03:00'},end:{dateTime:'2026-11-10T10:00:00+03:00'}},'Work');expect(e?.end).toBe('2026-11-10T10:00:00+03:00');expect(e?.allDay).toBe(false);});
+ it('rejects cancelled or incomplete events',()=>{expect(normalizeGoogleEvent({id:'x',status:'cancelled',start:{date:'2026-11-10'},end:{date:'2026-11-11'}},'Work')).toBe(null);expect(normalizeGoogleEvent({id:'x'},'Work')).toBe(null);});
+ it('requests read-only Calendar and Gmail data',()=>{expect(googleScopes.google_calendar).toContain('https://www.googleapis.com/auth/calendar.readonly');expect(googleScopes.google_mail).toContain('https://www.googleapis.com/auth/gmail.readonly');expect(googleScopes.google_mail).not.toContain('https://www.googleapis.com/auth/gmail.send');});
+});

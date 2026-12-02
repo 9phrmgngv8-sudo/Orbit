@@ -1,0 +1,5 @@
+import {describe,it,expect} from 'vitest';
+import {dueTasks,taskInView,budgetTotal,type Task} from '@/lib/tasks';
+import {direction} from '@/lib/locales';
+const task:Task={id:'1',title:'Meeting',due:'2026-11-01T10:00:00Z',priority:'normal',done:false,remind:true,notified:false};
+describe('personal tools',()=>{it('notifies only due uncompleted scheduled activities',()=>{expect(dueTasks([task],Date.parse('2026-11-01T09:59:59Z'))).toHaveLength(0);expect(dueTasks([task],Date.parse('2026-11-01T10:00:00Z'))).toHaveLength(1);expect(dueTasks([{...task,done:true}],Date.parse('2026-11-02T10:00:00Z'))).toHaveLength(0);});it('shows completed tasks only in Completed',()=>{expect(taskInView({...task,done:true},'Completed',0)).toBe(true);expect(taskInView({...task,done:true},'Upcoming',0)).toBe(false);});it('compares actual entered monthly costs',()=>{expect(budgetTotal({city:'Riyadh',amounts:[1000,100,200,50,75,25],source:'User',date:'2026-10-31'})).toBe(1450);});it('uses right-to-left for Arabic and Urdu',()=>{expect(direction('ar')).toBe('rtl');expect(direction('ur')).toBe('rtl');expect(direction('ja')).toBe('ltr');});});

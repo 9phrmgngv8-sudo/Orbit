@@ -1,0 +1,46 @@
+{
+  "id": "/",
+  "name": "Orbit — Personal tracking",
+  "short_name": "Orbit",
+  "description": "Your personal dashboard for weather, clocks, markets and plans.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fafbfa",
+  "theme_color": "#227556",
+  "icons": [
+    {
+      "src": "/orbit-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/orbit-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/orbit-maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Phone view",
+      "short_name": "Phone",
+      "description": "Saved cities, weather, trips and timers",
+      "url": "/phone",
+      "icons": [
+        {
+          "src": "/orbit-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}

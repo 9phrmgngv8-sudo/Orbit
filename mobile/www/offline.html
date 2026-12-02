@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+         background: #fafbfa; color: #1d2b24; text-align: center; }
+  @media (prefers-color-scheme: dark) { body { background: #111815; color: #e8efe9; } p { color: #a9b8ae; } }
+  main { padding: 32px; max-width: 340px; }
+  .mark { width: 72px; height: 72px; margin: 0 auto 20px; }
+  h1 { font-size: 22px; margin: 0 0 8px; }
+  p { font-size: 15px; line-height: 1.5; color: #5b6b61; margin: 0 0 24px; }
+  button { font: inherit; font-weight: 600; font-size: 16px; color: #fff; background: #227556; border: 0;
+           border-radius: 12px; padding: 14px 28px; min-width: 180px; }
+</style>
+</head>
+<body>
+<main>
+  <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#227556"/><circle cx="32" cy="32" r="21" fill="none" stroke="#fff" stroke-width="3"/><path d="m40 23-5 13-12 5 5-13z" fill="#fff"/></svg>
+  <h1>You're offline</h1>
+  <p>Orbit needs an internet connection to load your weather, clocks and reminders. Reminders you already set will still arrive as notifications.</p>
+  <button type="button" onclick="location.href='https://my-world-time.com/'">Try again</button>
+</main>
+<script>
+  // Reload automatically as soon as the connection comes back.
+  window.addEventListener('online', function () { location.href = 'https://my-world-time.com/'; });
+</script>
+</body>
+</html>

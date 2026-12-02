@@ -1,0 +1,5 @@
+import {createFileRoute,Link,useNavigate} from '@tanstack/react-router';
+import {AuthDialog} from '@/components/dashboard/auth-dialog';
+import {Button} from '@/components/ui/button';
+export const Route=createFileRoute('/signup')({head:()=>({meta:[{title:'Create your Orbit account'},{name:'description',content:'Create an Orbit account and confirm your email to save your personal dashboard.'},{property:'og:title',content:'Create your Orbit account'},{property:'og:description',content:'Join Orbit with email confirmation or supported social sign-in.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]}),component:Signup});
+function Signup(){const navigate=useNavigate();return <main className="mx-auto max-w-lg px-6 py-10"><h1 className="text-3xl font-semibold">Create your Orbit account</h1><Button asChild variant="link"><Link to="/">Back to dashboard</Link></Button><AuthDialog initialMode="signup" open onOpenChange={open=>{if(!open)void navigate({to:'/'});}}/></main>;}

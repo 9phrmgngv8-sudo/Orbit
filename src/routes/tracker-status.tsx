@@ -1,0 +1,3 @@
+import {createFileRoute} from '@tanstack/react-router';
+import {TrackerStatusDashboard} from '@/components/dashboard/tracker-status';
+export const Route=createFileRoute('/tracker-status')({head:()=>({meta:[{title:'Tracker frequency & accuracy — Orbit'},{name:'description',content:'See Orbit tracker refresh intervals, source update frequency and accuracy limitations.'},{property:'og:title',content:'Tracker frequency & accuracy — Orbit'},{property:'og:description',content:'Understand which Orbit feeds refresh every minute and which use daily, modeled or local data.'},{property:'og:type',content:'website'},{name:'twitter:card',content:'summary'}]}),component:TrackerStatusDashboard});

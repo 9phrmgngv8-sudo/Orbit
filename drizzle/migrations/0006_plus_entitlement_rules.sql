@@ -1,0 +1,4 @@
+ALTER TABLE public.subscriptions ADD COLUMN IF NOT EXISTS last_event_at timestamptz;
+CREATE OR REPLACE FUNCTION public.has_active_subscription(user_uuid uuid, check_env text DEFAULT 'live'::text)
+ RETURNS boolean LANGUAGE sql STABLE SECURITY DEFINER SET search_path TO 'public'
+AS $$ SELECT auth.uid() = user_uuid AND EXISTS (SELECT 1 FROM public.subscriptions WHERE user_id = user_uuid AND environment = check_env AND product_id = 'orbit_plus' AND ((status IN ('active','trialing') AND (current_period_end IS NULL OR current_period_end > now())) OR (status = 'canceled' AND current_period_end > now()))); $$;

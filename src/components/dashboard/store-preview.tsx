@@ -1,0 +1,42 @@
+import { useState } from 'react';
+import { Link } from '@tanstack/react-router';
+import { ArrowLeft, Check, Compass, CreditCard, Globe, Newspaper, Plane, ShieldCheck, Smartphone } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Dialog, DialogContent, DialogDescription, DialogTitle } from '@/components/ui/dialog';
+import { orbitPlus, storeSteps, subscriptionEstimate, yearlySavingCents } from '@/lib/store-plans';
+
+const money = (amount: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
+
+export function StorePreview() {
+  const [store, setStore] = useState<'apple' | 'google'>('apple');
+  const [period, setPeriod] = useState<'monthly' | 'yearly'>('yearly');
+  const [dialog, setDialog] = useState<'purchase' | 'restore' | null>(null);
+  const price = money((period === 'monthly' ? orbitPlus.monthlyCents : orbitPlus.yearlyCents) / 100);
+  const storeName = store === 'apple' ? 'Apple App Store' : 'Google Play';
+  return <div className="store-page">
+    <header className="store-header"><Link to="/" className="brand"><Compass className="text-primary" />orbit.</Link><Button asChild variant="ghost"><Link to="/"><ArrowLeft />Dashboard</Link></Button></header>
+    <main className="store-main">
+      <div className="store-intro"><div><span className="text-primary text-xs font-semibold">ORBIT · STORE PREVIEW</span><h1>One subscription.<br />A more connected Orbit.</h1><p className="text-muted-foreground mt-3">Draft purchase screens · No payments enabled · Not submitted to stores</p></div><div className="store-platforms" role="group" aria-label="Store platform"><Button variant={store === 'apple' ? 'default' : 'outline'} aria-pressed={store === 'apple'} onClick={() => setStore('apple')}><Smartphone />Apple</Button><Button variant={store === 'google' ? 'default' : 'outline'} aria-pressed={store === 'google'} onClick={() => setStore('google')}><Smartphone />Google Play</Button></div></div>
+      <div className="store-layout">
+        <section className="subscription-preview" aria-label={`${storeName} subscription preview`}>
+          <div className="flex justify-between items-center text-xs text-muted-foreground"><span>{storeName}</span><span>Design preview</span></div>
+          <Compass className="subscription-mark text-primary" size={48} />
+          <h2>Orbit Plus</h2><p className="text-muted-foreground text-sm mt-2">Your world, with a little more insight.</p>
+          <ul className="subscription-benefits"><li><Newspaper /><div><b>AI news digests</b><span>Selected trusted publishers · proposed 30 digests/month</span></div></li><li><Globe /><div><b>One-minute forex</b><span>Planned · licensed provider not connected</span></div></li><li><Plane /><div><b>Expanded live tracking</b><span>Planned · flight and broader alert feeds pending</span></div></li></ul>
+          <div className="plan-options" role="group" aria-label="Billing period">{(['monthly', 'yearly'] as const).map(p => <Button key={p} variant="outline" aria-pressed={period === p} className={`plan-option ${period === p ? 'plan-selected' : ''}`} onClick={() => setPeriod(p)}><span className="flex items-center gap-2">{period === p && <Check />}<b>{p === 'monthly' ? 'Monthly' : 'Yearly'}</b></span><span>{money((p === 'monthly' ? orbitPlus.monthlyCents : orbitPlus.yearlyCents) / 100)}<small> / {p === 'monthly' ? 'month' : 'year'}</small></span>{p === 'yearly' && <small className="text-primary">Save {money(yearlySavingCents() / 100)} versus 12 months</small>}</Button>)}</div>
+          <Button className="w-full h-11" onClick={() => setDialog('purchase')}><CreditCard />Preview subscription</Button>
+          <p className="subscription-disclosure">Draft terms: {price} per {period === 'monthly' ? 'month' : 'year'}, auto-renewing until canceled. Manage or cancel through {storeName}. No free trial proposed. Final price, taxes and currency come from the store.</p>
+          <div className="flex justify-center gap-3"><Button variant="link" size="sm" onClick={() => setDialog('restore')}>Restore purchases</Button><Button asChild variant="link" size="sm"><a href="#submission">Submission checklist</a></Button></div>
+          <div className="flex gap-2 justify-center text-xs text-muted-foreground mt-4"><ShieldCheck size={15} />Core dashboard stays free</div>
+        </section>
+        <section className="store-planning" aria-labelledby="pricing-title"><span className="text-xs text-primary font-semibold">PRICING ESTIMATE</span><h2 id="pricing-title">Start small. Price sustainably.</h2><p className="text-muted-foreground mt-3">Proposed USD launch prices, not live store products. Premium feed benefits must be connected and licensed before they are sold.</p>
+          <h3>Hypothetical monthly operating budget</h3><dl className="cost-lines"><div><dt>Commercial forex allowance</dt><dd>$500</dd></div><div><dt>Flight-feed allowance</dt><dd>$100</dd></div><div><dt>Weather / air-quality allowance</dt><dd>$100</dd></div><div><dt>Base hosting / monitoring allowance</dt><dd>$50</dd></div><div className="font-semibold"><dt>Fixed planning total</dt><dd>$750</dd></div><div><dt>AI per paying user</dt><dd>$0.30 / month</dd></div><div><dt>Additional infrastructure per paying user</dt><dd>$0.50 / month</dd></div></dl>
+          <p className="text-xs text-muted-foreground mt-3 leading-relaxed">These are budget assumptions, not provider quotes or measured usage. AI assumes 30 digests × $0.01; actual model, tokens and selected feeds change costs. Forex pricing and commercial display rights remain unconfirmed. No provider purchase is authorized.</p>
+          <h3>Monthly-equivalent margin estimate</h3><p className="text-xs text-muted-foreground mb-3">All users on the selected {period} plan · conservative 30% store commission</p><div className="estimate-table"><table><thead><tr><th>Paid users</th><th>Net receipts</th><th>Costs</th><th>Margin</th></tr></thead><tbody>{[100, 500, 1000].map(count => { const e = subscriptionEstimate(count, period); return <tr key={count}><td>{count.toLocaleString()}</td><td>{money(e.proceeds)}</td><td>{money(e.operatingCost)}</td><td className={e.margin < 0 ? 'text-loss' : 'text-gain'}>{money(e.margin)}</td></tr>; })}</tbody></table></div><p className="text-xs text-muted-foreground mt-3 leading-relaxed">Annual revenue is spread over 12 months here, not monthly cash received. Excludes taxes, refunds, support, native development, developer accounts, Lovable Business subscription and overages. Store commission may be lower if eligible. At low subscriber counts this model loses money; free-user traffic is not modeled.</p>
+        </section>
+      </div>
+      <section id="submission" className="submission-section"><span className="text-primary text-xs font-semibold">BEFORE PUBLICATION</span><h2>Your store submission path</h2><p className="text-muted-foreground mt-2">The screens above are reviewable now. Signed apps, real billing and store approval are not complete.</p><ol>{storeSteps.map(step => <li key={step.title}><h3>{step.title}</h3><p>{step.detail}</p></li>)}</ol><div className="flex flex-wrap gap-4 text-primary text-sm"><a href="https://developer.apple.com/app-store/submitting/" target="_blank" rel="noreferrer">Apple submission guide ↗</a><a href="https://support.google.com/googleplay/android-developer/answer/9859152" target="_blank" rel="noreferrer">Google release guide ↗</a></div></section>
+    </main>
+    <Dialog open={dialog !== null} onOpenChange={open => { if (!open) setDialog(null); }}><DialogContent><DialogTitle>{dialog === 'restore' ? 'Restore purchases · preview' : `${storeName} · purchase preview`}</DialogTitle><DialogDescription>{dialog === 'restore' ? 'No store is connected, so no purchases can be restored here.' : `Orbit Plus — ${price} per ${period === 'monthly' ? 'month' : 'year'}. This is a design preview, not an Apple or Google payment sheet.`}</DialogDescription><p className="text-sm text-muted-foreground">No charge, subscription or paid access is created. The real store sheet requires a signed native app, configured products and verified transactions.</p><Button onClick={() => setDialog(null)}>Close preview</Button></DialogContent></Dialog>
+  </div>;
+}

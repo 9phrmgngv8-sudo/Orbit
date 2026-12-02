@@ -1,0 +1,157 @@
+# Roadmap
+- [x] Diagnose screenshot: missing weather now fails honestly rather than reporting unchanged; live Khobar forecast and refresh verified in guest UI, simulated failure retains forecast; 14 regression tests pass. Original intermittent provider failure not reproduced; requesting account not exercised.
+- [x] Draft follow-up email for the existing Paddle seller verification request; provided in chat, not sent.
+- [x] Card refresh: all 18 refreshable guest cards browser-checked; seven that gave no feedback now show checked time and result; space station passes fall back when CelesTrak times out. Flights, holidays and ships still need a data source.
+- [ ] App Store submission: legal name now on policy pages, listing copyright and seller fields (done); support email defaults to the one on the policy pages, and add a reviewer demo account; waiting on the built phone apps and an approved Apple developer account. The user enters the demo password directly in App Store Connect.
+- [x] Export current source for external AI/developer handoff and explain how to copy the connected GitHub repository URL; exact repository URL is not exposed by the local checkout.
+- [x] Confirm daily credits are available; weather/currency/news/air/prayer refresh requests browser-verified with unchanged-reading feedback, weather failure retains readings, phone overflow check passes, and 15 related tests pass. Gmail/Calendar/metal feedback added; their live connections remain separately bounded checks.
+- [x] Everyday travel review: improved collection navigation, consistent private-safe sharing and error states; 140 tests passed, signed-in save/reload and desktop/mobile checks passed; ten weather cities and temporary invitation reply/chat readback verified and test data removed.
+- [ ] Traffic live travel times: enable Routes API in the connected Google Cloud account (provider reports SERVICE_DISABLED; account-owner action required).
+- [ ] Gmail live messages: renew personal Gmail consent using Reconnect Gmail (account-owner action required).
+- [ ] Unconnected flight, ship and holiday feeds: licensed/configured sources required; crypto can hit provider rate limits; paid stock/local/product-price refresh and follower accounts remain unverified without paid access/connected accounts.
+- [ ] After payment review approval: confirm Plus subscriptions appear and a real payment unlocks Plus (blocked on review).
+- [x] Weather card: Arabic/unknown city lookup fix.
+- [x] Trip invite: reply link in shared messages + replies list on dashboard.
+- [x] Timer & stopwatch card with laps, end sound, 5/15/60 min presets.
+- [x] Tagline: "Orbit, your world at a glance." + "Your personal command center." + insight line.
+- [ ] Review all automated feature tests, translations, desktop/mobile flows and reported bugs; real provider data/consent, payments approval and native apps remain separately bounded checks.
+- [ ] Resolve reported published Traffic duplication: saved account contains placeholder Home → Office and configured AL JISR, Dammam → King Fahad International Airport; confirm removal of placeholder without deleting user's distinct route.
+- [x] Build owner-only /business dashboard; requesting owner's account verified, live/test sales and signup totals read back after reload, mobile overflow check passes. Calendar events await personal Google consent.
+- [x] Start my-world-time.com connection; live DNS check matches with propagation still pending and existing IONOS email records retained.
+- [ ] Configure branded signup confirmation emails: email sender setup required first; default auth sender remains available, delivery not verified.
+- [ ] Obtain public business mailing address: email list supplied instead of address; privacy spelling confirmed and corrected to privacy@my-world-time.app.
+- [x] Fix critical outage-check warning with fixed hostname allowlist and no redirect following; reproduction and nine tests pass, finding cleared and basic security check passes.
+- [ ] Request publication of current policies and business dashboard; deployment completion not yet verified.
+- [x] Add supplied support/developer email links to Terms, Privacy and Refund; all three pages browser-verified and build passes. Privacy spelling and mailing address still pending; no approval submission made.
+- [x] Recommend reusing user's paid my-world-time domains: .com as primary, .app as alternate; preserve existing email records. No domain connection or purchase requested.
+- [x] Add public signup page reusing account dialog; form and login switch browser-verified, route test passed, email sign-in enabled. Actual confirmation delivery/readback awaits a visitor signup and mailbox access.
+- [ ] Complete policy contact sections: waiting for user's public support/privacy email and business address; do not invent contact information.
+- [ ] Complete requested Google dashboard authorization: user must sign in to Orbit and personally approve Calendar/Gmail consent; agent authorization is not dashboard authorization.
+- [ ] Complete live-payments contact/bank verification: user must enter verified information directly in Payments; publish and complete readiness/review first. No financial details supplied or submitted.
+- [x] Correct city conversion (3672.5 AED → 1000 USD), monthly normalization, city resets and incomplete comparison protection; 106 tests pass and isolated desktop/mobile card interactions verified.
+- [ ] Verify fresh Riyadh/Dubai web estimate and account save-readback: requesting user has no mintable app account/session; requires sign-in and Plus. No paid search performed this turn.
+- [x] Fix appearance-only duplicate Traffic, including locked cards; regression tests and browser reload show one card. Different routes are preserved.
+- [x] Wire Gmail consent and inbox with encrypted per-user storage; dashboard buttons and sign-in prompt verified. Real inbox readback awaits user sign-in and Google consent.
+- [x] Draft Terms, Refund and Privacy pages for Orbit Inc.; desktop/mobile pages verified.
+- [ ] Finalize legal policies: needs verified seller contact, user review of proposed 30-day refund period and legal review; identity/bank details must be submitted directly by user in Payments.
+- [ ] Guide sandbox Plus purchase and verify unlock after a real test checkout; never fabricate subscriptions.
+- [x] Implement Calendar consent, foreground updates, refresh/disconnect and optional imports; Google button verified. Real events await user sign-in and consent.
+- [ ] Audit dashboard tests and desktop/mobile interactions; report features requiring user consent, paid requests or native delivery separately.
+- [x] Existing 97 tests pass; Google controls/policy pages checked with no page errors; mobile header overflow fixed and same check passes.
+- [x] Remove identical duplicate commute cards while preserving different routes/settings; unit tests and guest reload verified.
+- [x] Review refresh controls: weather/news get real fetch controls, disconnected cards report unavailable honestly; direct removal and reload verified.
+- [x] Add beige/orange daytime Retro styling and revised insight tagline; desktop/mobile, night mode and saved style reload verified.
+- [x] Estimate monthly/yearly retail prices using explicit hypothetical feed/AI/hosting costs and 30% commission; set draft $9.99/month and $99.99/year without purchasing feeds or creating live store products. Five arithmetic tests pass.
+- [x] Build Apple/Google subscription previews and store-submission walkthrough; switch plans, open purchase/restore disclosures and phone layout verified. Browser preview is not a signed native app or functioning store checkout.
+- [x] Recommend an app-store payment model: free core dashboard with optional monthly/yearly subscriptions for ongoing-cost premium services; no price, product or purchase flow configured.
+- [x] Prepare Apple/Google purchase-screen appearance with draft pricing before publication; verified preview does not charge or unlock access.
+- [ ] Deliver signed iOS/macOS/Android apps and real subscriptions: requires separate native build environments, developer accounts/product setup, verified store transactions, final privacy/account deletion controls, commercial feed rights and real-device testing. Nothing submitted or published.
+- [x] Explain website payment setup (Paddle eligible; Pro required), processing costs and separate native-store readiness; Apple $99/year and Google Play $25 once verified. No payment integration enabled and nothing published.
+- [x] Make digest publisher choices directly accessible; BBC-only and Guardian-only headline readback verified, selection tests pass. Actual paid digest generation remains blocked by missing app account.
+- [x] Add a tracker status dashboard showing configured refresh intervals, source cadence and accuracy limitations; all 19 trackers and one-minute filtering verified, including narrow-screen layout.
+- [ ] Verify requested widget and tracker choices survive sign-out/sign-in: session minting confirmed no app accounts exist; requires user signup/sign-in.
+- [x] Verify official NWS location-specific alerts: Miami displays real rip-current and coastal-flood advisories, timestamps and bulletin details; country aliases and one-minute foreground refresh added.
+- [ ] Wire real one-minute forex data using free options only: no reviewed provider verifies both free commercial public-display rights and minute freshness; blocked on provider evidence. Paid plans not authorized; daily reference rates remain honestly labeled.
+- [x] Make today’s on-demand digest clearly accessible, share real publisher fetching without nested RPCs, balance selected publishers, fix BBC sports feed and show source references; headline selection and sign-in prompt verified.
+- [x] Make existing app-account sign-in/sign-out visible and coordinate identity hydration/serialized preference writes; public login/signup controls verified and owner policies checked.
+- [ ] Verify signed-in dashboard/widget/tracker save-readback and actual digest generation through UI: blocked until an app account exists and user signs in; no authentication bypass or automatic paid calls.
+- [x] Evaluate live flight, worldwide severe-weather and streaming currency providers; comparison saved in docs/live-feed-evaluation.md and earlier business price corrected. Connections await approved plan, rights and credentials.
+- [x] Add real air quality/UV with source timestamps, prayer calculation picker/daily schedule, daily currency pair selector/target alerts, U.S. destination advisories/severe weather coverage, and recurring charge calendar/expiry reminders; real readings, pair/target change and recurring bill display verified in browser.
+- [ ] Individual flight delays, worldwide official severe-weather coverage, and live FX await appropriate provider coverage/credentials and licensing; Open-Meteo free hosted endpoints are non-commercial only, commercial licensing remains unapproved.
+- [x] Add a UTC internet-reference clock, accuracy caveat and official atomic-time link; suggest useful trackers. Certified atomic precision remains unverified.
+- [x] Add manifest-only Android, iOS and desktop installation guidance and adaptive layouts; no offline caching. Actual installation requires publication and device checks.
+- [x] Show Open-Meteo source/update timestamps; evaluate Twelve Data Business pricing without purchase.
+- [ ] Licensed market plan remains deferred; original $149/month Business estimate corrected to currently listed $499/month Venture, pending exact coverage, fees and rights approval.
+- [x] Agree on an initial one-minute update target where providers support it, then evaluate faster or more accurate sources; this does not approve paid connections or change existing daily/model source cadence.
+- [ ] Calendar syncing deferred by user: Google/Outlook clients and Apple-compatible sync will be configured later; retain ICS imports.
+- [x] Add independently selectable retro, classic, modern, minimal, editorial and terminal widget styles.
+- [x] Make widget styles directly visible from the dashboard with a preview gallery and per-widget/all-widget application.
+- [x] Add an authenticated on-demand AI digest using selected news categories/sources; real AI response verified.
+- [ ] Verify authenticated digest and saved styles end-to-end: no registered app account exists.
+- [x] Build a personalized widget dashboard; disconnected feeds show unavailable rather than false sample values.
+- [x] Add widget preferences, countdowns, and account sign-in with one profile per account.
+- [x] Add preferred-source news and interoperable calendar imports.
+- [x] Add language selection and Arabic/Urdu direction, day/night/system mode, per-widget themes and size.
+- [x] Add personal task CRUD, priority, due times, foreground reminders and completion views.
+- [x] Add manual city budget comparison with explicit source fields and no invented city prices.
+- [x] Research paid-provider costs and native feasibility; proposal recorded in docs/data-and-native-proposal.md.
+- [ ] Complete all translations, task recurrence/time-zone scheduling, user-uploaded backgrounds and comprehensive calendar views: remaining work in approved website phase.
+- [ ] Connect commercial live feeds and automatic city prices: requires provider quotes, cost approval and credentials/licenses.
+- [ ] Calendar sync deferred by user; per-user Google/Outlook client configuration waits until requested.
+- [ ] Background push and email alerts: requires notification integration and owned verified sender domain.
+- [ ] Verify account save/readback and profile uniqueness end-to-end: no auth users exist; requesting user must sign up/sign in.
+- [ ] Native home-screen widgets and store releases: blocked by separate native development environments and developer accounts.
+- [ ] One-minute live forex feed on currency widget — blocked: no free source with verified one-minute rates and display rights; needs a paid licensed provider.
+- [x] Price tracker: search product by name, compare shop prices, target alert, manual refresh.
+- [x] Currency swap icon between From/To, no text
+- [ ] Live stock/index prices on stocks card — needs a stock data provider
+- [x] Investments card: live crypto, delayed stocks/ETFs/bonds
+- [x] Local prices card: groceries & utilities by city (signed-in refresh)
+- [x] Stocks card uses the investments price reader (delayed, signed-in refresh)
+- [x] City comparison: inline amounts, city names, verdict and bars
+- [ ] Full review of every card interface — partly done (stocks, investments, local prices, city comparison checked)
+- [x] City comparison: "Estimate from the web" button with source labels (refresh untested signed-out)
+- [x] Traffic card: live Google Maps travel time & delay (refreshes every 5 min, signed in)
+- [ ] Keep dashboard edits after refresh (guests on this device too)
+- [x] Review Retro beige-and-orange styling on every card (incl. City comparison, Traffic)
+- [x] Signed-in test of City comparison 'Estimate from the web' (Riyadh, Dubai)
+- [x] Moon phase widget + space/online tracker ideas (awaiting user choice)
+- [x] Space & online cards: moon, sun/golden hour, ISS live, launches, aurora/Kp, sky events, website status
+- [x] Moon phase card: current phase, date, next new moon (Retro)
+- [x] Space station passes card: when it passes over city and when visible (Retro)
+- [x] Verify signed-out changes survive refresh; City comparison loads properly
+- [x] Outage tracker card (website/app status, refresh, Retro)
+
+- [x] Add free-API follower tracker: real Bluesky, GitHub and Mastodon.social counts, refresh, Retro and guest reload verified.
+- [ ] YouTube wiring and 13 tests complete; dashboard refresh/reload verified, but real counts blocked by Google API_KEY_SERVICE_BLOCKED. Owner must allow YouTube Data API v3 in the saved key’s API restrictions. Instagram/TikTok/X remain unconnected.
+- [x] Expand Retro weather with current conditions, five-day highs/lows, rain chance and city-timezone sunrise/sunset; desktop/mobile and refresh verified.
+
+- [x] Explain Google account creation and free-quota YouTube API key setup; key not requested in chat.
+- [ ] Connect Google Calendar, Gmail and Google Drive per user without paid provider plans: Calendar/Gmail configured; Drive needs separate client setup. Gmail inbox and broad Drive permissions may require paid security assessment for public release; do not authorize paid work.
+- [x] Explain Google Calendar permission setup step by step and distinguish it from existing free calendar-file imports; automatic calendar connections are not yet active.
+- [ ] Resume automatic Google Calendar updates: OAuth client linked; offline access enabled; wiring implemented. Real event verification requires user sign-in and consent.
+- [ ] Add per-user Gmail inbox: OAuth client linked; offline access enabled; inbox wiring implemented. Real inbox verification requires user sign-in and consent; public Google verification requirements remain unapproved.
+- [x] Reverify Bluesky, GitHub and Mastodon public follower counts in the dashboard; all three returned real numbers and survived manual refresh/reload using public test accounts.
+- [ ] Test the user's real YouTube channel in the dashboard; tested supplied identifier with an assumed UC prefix, but Google still returns API_KEY_SERVICE_BLOCKED. Owner must allow YouTube Data API v3 in key restrictions; channel identity cannot yet be confirmed. Subscriber counts are rounded public readings, not a live stream.
+- [x] Check newly supplied YouTube ID UC2VCS_KF5ko8T0a4V_b2vkg: valid channel-ID format; channel ownership and subscriber count remain unverified.
+- [x] Add Retro trip planner with dates, itinerary, completion, social profile tags, sharing and copy; guest reload and mobile verified. Authenticated validation wired; account save-readback blocked because minted session did not sign in locally.
+- [x] Enable full YouTube channel URLs in follower settings and lookup; supplied channel URL accepted in dashboard, tests pass. Google still rejects the API; no subscriber count verified.
+- [x] Give Calendar API, redirect URI and account connection walkthrough; automatic Calendar/Gmail remain blocked on configured per-user OAuth clients.
+- [ ] Verify trip account save-readback: managed session restoration did not produce signed-in preview; requires a working preview session. Guest saving verified.
+- [ ] Fix reported duplicate Traffic and missing new cards; verify dashboard visibility and persistence before declaring resolved.
+- [ ] Walk through enabling Calendar and Gmail for the user's own Google account and wire per-user dashboard access after secure OAuth client configuration; no paid provider plans authorized.
+- [x] Add Saudi, Chinese and world newspapers to the Daily briefing card.
+- [x] Swap Okaz for The Washington Post in Daily briefing.
+- [x] Free/Plus split: costly cards (price, traffic, investments, stocks, local prices, city estimates) labeled Plus. Locking awaits real store purchases.
+- [ ] Calendar & Gmail events on dashboard: wiring complete; real readback blocked until user signs in and consents.
+- [x] Free-only launch: Plus cards hidden until store purchases exist
+- [ ] Calendar/Gmail on dashboard: wiring complete; real readback blocked until user signs in and consents
+- [x] Plus checkout (website): products, subscription saving, upgrade button; actual purchase/unlock unverified.
+- [ ] iPhone App Store app: blocked, needs native build outside this project and an Apple developer account
+- [x] Plus checkout with locked cards for non-subscribers
+- [ ] Guide Payments verification (seller name, address, Saudi IBAN) — user enters details in secure form
+- [ ] Translate text inside cards (Arabic and other languages) — titles done, inner text still English
+- [ ] Trip planner upgrades (flight map, split-cost tags, social sharing) — waiting on user's choice
+- [ ] Publish done; Payments readiness shows stale fails — needs user to press re-check in Payments
+- [x] Trip planner: real world map with flight arcs, distances, multiple flights, social tagging
+- [ ] Publish done; Payments readiness shows stale fails — needs user to press re-check in Payments
+- [ ] Full Arabic translation of text inside every card
+- [ ] Email domain setup: waiting on user to finish the setup dialog
+
+- [ ] Google Maps on my-world-time.com: blocked until user creates own Google key restricted to the domain, then connect it.
+
+- [~] Card sentences translated for ar/es/hi (329 phrases); some dynamic text and other languages remain; needs publish
+- [ ] Payments: user re-runs readiness and enters seller name, address, Saudi IBAN in the secure form
+- [x] Live check signed-in: map OK; Traffic locked behind Plus on this account
+- [x] Payments verification walkthrough given
+- [ ] Payments document verification rejected: user must resolve with provider review (cannot be done in code)
+- [ ] Orbit Plus popover copy: user deciding whether to replace with "Your Travel Companion" text
+- [x] Currency card: type an amount and convert (e.g. 230 USD → EUR)
+- [x] Trip chat on invitation page; invite page redesigned
+- [ ] Plus price tracker: per-trip travel/hotel/flight costs with totals and trends
+- [ ] Plus city comparison: prices, weather, cost of living, travel tips
+- [x] Update mobile handoff pack with real Orbit addresses and the exact backend steps phone-store subscriptions need to unlock Plus.
+- [ ] Build store purchase verification + Apple/Google notification endpoints (reserved /api/public/store/apple and /google): blocked until store accounts, bundle ID/package name and store keys exist.
+- [x] Add a phone-sized Orbit screen (/phone) with saved cities, weather, trip sharing and timers; guest tabs and phone widths browser-checked. Signed-in sync uses the same saved dashboard but was not exercised signed-in this turn.
+- [x] Polish Orbit's phone layout: legible text sizes, one-row header, scrollable shortcuts, no card pile-up while loading; 360/390px pages show no sideways overflow.
+- [x] App Store and Google Play listing copy (English + Arabic) plus 6.9", 6.5" and Android screenshots; retake in the native app if its screens differ.

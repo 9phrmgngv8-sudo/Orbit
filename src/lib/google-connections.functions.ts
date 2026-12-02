@@ -1,0 +1,48 @@
+import {createServerFn} from '@tanstack/react-start';
+import {getRequest} from '@tanstack/react-start/server';
+import {z} from 'zod';
+import {requireSupabaseAuth} from '@/integrations/supabase/auth-middleware';
+import {googleConnectorSchema,googleScopes,normalizeGoogleEvent,type GoogleEvent} from './google-connections';
+const gatewayBaseUrl='https://connector-gateway.lovable.dev';
+type InboxMessage={id:string;threadId:string;from:string;subject:string;date:string};
+export const readGoogleInbox=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+ const empty={connected:false,reconnectRequired:false,messages:[] as InboxMessage[],email:null as string|null,updatedAt:null as string|null,error:null as string|null};
+ const {getConnectionKeyForUser}=await import('./appUserConnections.server');const key=await getConnectionKeyForUser(context.userId,'google_mail');if(!key)return empty;
+ const {callAsAppUser,appUserReconnectRequired}=await import('@/integrations/lovable/appUserConnector');const call=(path:string,init?:RequestInit)=>callAsAppUser({gatewayBaseUrl,connectorId:'google_mail',connectionAPIKey:key,path,requiredScopes:googleScopes.google_mail,init:{...init,signal:AbortSignal.timeout(15000)}});
+ const profile=await call('/gmail/v1/users/me/profile');if(await appUserReconnectRequired(profile))return {...empty,reconnectRequired:true};if(!profile.ok){const body=await profile.text();console.error(`Gmail failed [${profile.status}]: ${body}`);return {...empty,connected:true,error:`Gmail request failed (${profile.status}): ${body}`};}
+ const email=z.object({emailAddress:z.string()}).parse(await profile.json()).emailAddress;
+ const list=await call('/gmail/v1/users/me/messages?labelIds=INBOX&maxResults=8');if(await appUserReconnectRequired(list))return {...empty,reconnectRequired:true};if(!list.ok){const body=await list.text();console.error(`Gmail list failed [${list.status}]: ${body}`);return {...empty,connected:true,email,error:`Gmail request failed (${list.status}): ${body}`};}
+ const ids=z.object({messages:z.array(z.object({id:z.string().regex(/^[a-zA-Z0-9]+$/)})).default([])}).parse(await list.json()).messages;
+ if(!ids.length)return {...empty,connected:true,email,updatedAt:new Date().toISOString()};
+ const boundary=`orbit_${crypto.randomUUID().replaceAll('-','')}`;const body=ids.map(m=>`--${boundary}\r\nContent-Type: application/http\r\n\r\nGET /gmail/v1/users/me/messages/${m.id}?format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Date&fields=id,threadId,payload/headers HTTP/1.1\r\n\r\n`).join('')+`--${boundary}--\r\n`;
+ const batch=await call('/batch/gmail/v1',{method:'POST',headers:{'Content-Type':`multipart/mixed; boundary=${boundary}`},body});if(await appUserReconnectRequired(batch))return {...empty,reconnectRequired:true};if(!batch.ok){const text=await batch.text();console.error(`Gmail batch failed [${batch.status}]: ${text}`);return {...empty,connected:true,email,error:`Gmail request failed (${batch.status}): ${text}`};}
+ const contentType=batch.headers.get('Content-Type')??'';const match=contentType.match(/boundary="?([^";\s]+)"?/i);if(!contentType.toLowerCase().startsWith('multipart/mixed')||!match?.[1])throw new Error('Invalid Gmail batch response');
+ const text=await batch.text();const messages:InboxMessage[]=[];const errors:string[]=[];
+ for(const part of text.split(`--${match[1]}`).slice(1)){const http=part.indexOf('HTTP/1.1 ');if(http<0)continue;const embedded=part.slice(http);const status=Number(embedded.slice(9,12));const split=embedded.indexOf('\r\n\r\n');if(split<0){errors.push('Incomplete Gmail message');continue;}const json=embedded.slice(split+4).trim();if(status<200||status>=300){errors.push(`Message request failed (${status}): ${json}`);continue;}const row=z.object({id:z.string(),threadId:z.string(),payload:z.object({headers:z.array(z.object({name:z.string(),value:z.string()})).default([])})}).parse(JSON.parse(json));const header=(name:string)=>row.payload.headers.find(h=>h.name.toLowerCase()===name)?.value??'';const date=header('date');messages.push({id:row.id,threadId:row.threadId,from:header('from'),subject:header('subject'),date:Number.isFinite(Date.parse(date))?new Date(date).toISOString():''});}
+ return {...empty,connected:true,email,messages,updatedAt:new Date().toISOString(),error:errors.join('; ')||null};
+});
+export const startGoogleConnection=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((data)=>googleConnectorSchema.parse(data)).handler(async({data,context})=>{
+ const request=getRequest();const url=new URL(request.url);const forwarded=url.hostname==='localhost'?request.headers.get('x-forwarded-host'):null;
+ const returnUrl=new URL('/api/public/google/return',forwarded?`https://${forwarded}`:url.origin).toString();
+ const clientAPIKey=process.env[`${data.toUpperCase()}_APP_USER_CONNECTOR_CLIENT_API_KEY`];if(!clientAPIKey)throw new Error('Google connection setup is missing');
+ const {authorizeAppUserOAuth}=await import('@/integrations/lovable/appUserConnector');
+ return await authorizeAppUserOAuth({gatewayBaseUrl,connectorId:data,appUserId:context.userId,clientAPIKey,returnUrl,credentialsConfiguration:{scopes:googleScopes[data]}});
+});
+export const finishGoogleConnection=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((data)=>z.object({connectorId:googleConnectorSchema,code:z.string().min(1).max(4096)}).parse(data)).handler(async({data,context})=>{
+ const {exchangeAppUserOAuthCode}=await import('@/integrations/lovable/appUserConnector');const result=await exchangeAppUserOAuthCode(gatewayBaseUrl,data.code);if(result.connectorId!==data.connectorId)throw new Error('Unexpected Google connection');
+ const {saveConnectionKeyForUser}=await import('./appUserConnections.server');await saveConnectionKeyForUser(context.userId,result.connectorId,result.connectionAPIKey);return {ok:true};
+});
+export const disconnectGoogleConnection=createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator((data)=>googleConnectorSchema.parse(data)).handler(async({data,context})=>{
+ const {getConnectionKeyForUser,deleteConnectionForUser}=await import('./appUserConnections.server');const key=await getConnectionKeyForUser(context.userId,data);if(key){const {disconnectAppUser}=await import('@/integrations/lovable/appUserConnector');await disconnectAppUser({gatewayBaseUrl,connectorId:data,connectionAPIKey:key});}await deleteConnectionForUser(context.userId,data);return {ok:true};
+});
+export const readGoogleCalendar=createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+ const {getConnectionKeyForUser}=await import('./appUserConnections.server');const key=await getConnectionKeyForUser(context.userId,'google_calendar');if(!key)return {connected:false,reconnectRequired:false,events:[] as GoogleEvent[],calendars:[] as string[],updatedAt:null as string|null,error:null as string|null};
+ const {callAsAppUser,appUserReconnectRequired}=await import('@/integrations/lovable/appUserConnector');
+ const call=(path:string)=>callAsAppUser({gatewayBaseUrl,connectorId:'google_calendar',connectionAPIKey:key,path,requiredScopes:googleScopes.google_calendar,init:{signal:AbortSignal.timeout(15000)}});
+ const list=await call('/calendar/v3/users/me/calendarList?maxResults=50');if(await appUserReconnectRequired(list))return {connected:false,reconnectRequired:true,events:[] as GoogleEvent[],calendars:[] as string[],updatedAt:null,error:null};
+ if(!list.ok){const body=await list.text();console.error(`Calendar failed [${list.status}]: ${body}`);return {connected:true,reconnectRequired:false,events:[] as GoogleEvent[],calendars:[] as string[],updatedAt:null,error:`Google Calendar request failed (${list.status}): ${body}`};}
+ const calendarList=z.object({items:z.array(z.object({id:z.string(),summary:z.string().optional(),selected:z.boolean().optional(),hidden:z.boolean().optional()})).default([])}).parse(await list.json());
+ const calendars=calendarList.items.filter(c=>!c.hidden&&c.selected!==false).slice(0,8);const now=new Date();const until=new Date(now);until.setDate(until.getDate()+30);
+ const results=await Promise.all(calendars.map(async c=>{const params=new URLSearchParams({singleEvents:'true',orderBy:'startTime',timeMin:now.toISOString(),timeMax:until.toISOString(),maxResults:'30'});const res=await call(`/calendar/v3/calendars/${encodeURIComponent(c.id)}/events?${params}`);if(await appUserReconnectRequired(res))return {events:[] as GoogleEvent[],reconnect:true,error:null};if(!res.ok){const body=await res.text();console.error(`Calendar events failed [${res.status}]: ${body}`);return {events:[] as GoogleEvent[],reconnect:false,error:`${c.summary??'Calendar'} (${res.status}): ${body}`};}const body=z.object({items:z.array(z.unknown()).default([])}).parse(await res.json());return {events:body.items.map(e=>normalizeGoogleEvent(e,c.summary??'Calendar')).filter((e):e is GoogleEvent=>e!==null),reconnect:false,error:null};}));
+ const reconnect=results.some(r=>r.reconnect);return {connected:!reconnect,reconnectRequired:reconnect,events:reconnect?[]:results.flatMap(r=>r.events).sort((a,b)=>a.start.localeCompare(b.start)).slice(0,30),calendars:calendars.map(c=>c.summary??'Calendar'),updatedAt:new Date().toISOString(),error:results.map(r=>r.error).filter(Boolean).join('; ')||null};
+});

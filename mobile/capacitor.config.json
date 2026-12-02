@@ -1,0 +1,29 @@
+{
+  "appId": "com.myworldtime.orbit",
+  "appName": "Orbit",
+  "webDir": "www",
+  "appendUserAgent": "OrbitNativeApp",
+  "backgroundColor": "#fafbfa",
+  "server": {
+    "url": "https://my-world-time.com",
+    "cleartext": false,
+    "errorPath": "offline.html"
+  },
+  "ios": {
+    "contentInset": "automatic"
+  },
+  "android": {
+    "allowMixedContent": false
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 1200,
+      "backgroundColor": "#227556",
+      "showSpinner": false
+    },
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_orbit",
+      "iconColor": "#227556"
+    }
+  }
+}

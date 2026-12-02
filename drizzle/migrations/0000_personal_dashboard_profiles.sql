@@ -1,0 +1,14 @@
+CREATE TABLE public.profiles (id uuid PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE, display_name text NOT NULL DEFAULT '', created_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE ON public.profiles TO authenticated;
+GRANT ALL ON public.profiles TO service_role;
+ALTER TABLE public.profiles ENABLE ROW LEVEL SECURITY;
+CREATE POLICY own_profile_read ON public.profiles FOR SELECT TO authenticated USING (auth.uid() = id);
+CREATE POLICY own_profile_insert ON public.profiles FOR INSERT TO authenticated WITH CHECK (auth.uid() = id);
+CREATE POLICY own_profile_update ON public.profiles FOR UPDATE TO authenticated USING (auth.uid() = id) WITH CHECK (auth.uid() = id);
+CREATE FUNCTION public.create_tracking_profile() RETURNS trigger LANGUAGE plpgsql SECURITY DEFINER SET search_path = public AS $$ BEGIN INSERT INTO public.profiles(id, display_name) VALUES (NEW.id, COALESCE(NEW.raw_user_meta_data->>'full_name', '')) ON CONFLICT(id) DO NOTHING; RETURN NEW; END; $$;
+CREATE TRIGGER create_tracking_profile AFTER INSERT ON auth.users FOR EACH ROW EXECUTE FUNCTION public.create_tracking_profile();
+CREATE TABLE public.dashboard_preferences (user_id uuid PRIMARY KEY, widgets jsonb NOT NULL DEFAULT '[]'::jsonb, updated_at timestamptz NOT NULL DEFAULT now());
+GRANT SELECT, INSERT, UPDATE, DELETE ON public.dashboard_preferences TO authenticated;
+GRANT ALL ON public.dashboard_preferences TO service_role;
+ALTER TABLE public.dashboard_preferences ENABLE ROW LEVEL SECURITY;
+CREATE POLICY own_preferences ON public.dashboard_preferences FOR ALL TO authenticated USING (auth.uid() = user_id) WITH CHECK (auth.uid() = user_id);

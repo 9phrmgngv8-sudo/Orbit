@@ -1,0 +1,6 @@
+import {createFileRoute} from '@tanstack/react-router';
+export const Route=createFileRoute('/api/public/google/return')({server:{handlers:{GET:({request})=>{
+ const url=new URL(request.url);const connectorId=url.searchParams.get('connector_id');const code=url.searchParams.get('code');const success=url.searchParams.get('success')==='true'&&!!code&&['google_calendar','google_mail'].includes(connectorId??'');
+ const result=JSON.stringify({type:success?'appUserConnectorOAuthComplete':'appUserConnectorOAuthFailed',connectorId,code:success?code:null}).replace(/</g,'\\u003c');
+ return new Response(`<!doctype html><html><head><title>Orbit — Google connection</title><meta name="referrer" content="no-referrer"></head><body><p>${success?'Finishing your Google connection…':'Google connection did not complete. Close this window and try again.'}</p><script>if(window.opener){window.opener.postMessage(${result},window.location.origin);window.close();}</script></body></html>`,{headers:{'Content-Type':'text/html; charset=utf-8','Cache-Control':'no-store','Referrer-Policy':'no-referrer'}});
+}}}});

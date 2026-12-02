@@ -1,0 +1,1 @@
+ALTER TABLE public.dashboard_preferences ADD COLUMN appearance jsonb NOT NULL DEFAULT '{}'::jsonb;

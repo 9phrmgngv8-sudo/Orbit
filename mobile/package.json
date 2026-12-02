@@ -1,0 +1,28 @@
+{
+  "name": "orbit-mobile",
+  "version": "1.0.0",
+  "private": true,
+  "description": "iOS and Android app shell for Orbit (my-world-time.com)",
+  "type": "module",
+  "scripts": {
+    "setup": "npm run setup:android && npm run setup:ios",
+    "setup:android": "cap add android && npm run assets && node scripts/native-extras.mjs && cap sync android",
+    "setup:ios": "cap add ios && npm run assets && node scripts/native-extras.mjs && cap sync ios",
+    "assets": "capacitor-assets generate --iconBackgroundColor \"#227556\" --iconBackgroundColorDark \"#227556\" --splashBackgroundColor \"#227556\" --splashBackgroundColorDark \"#227556\"",
+    "sync": "cap sync",
+    "android": "cap open android",
+    "ios": "cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/ios": "^8.0.0",
+    "@capacitor/local-notifications": "^8.0.0",
+    "@capacitor/splash-screen": "^8.0.0",
+    "@revenuecat/purchases-capacitor": "^12.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^3.0.5",
+    "@capacitor/cli": "^8.0.0"
+  }
+}
