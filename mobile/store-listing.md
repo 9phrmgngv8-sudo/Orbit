@@ -37,7 +37,7 @@ Build a dashboard from the cards you actually use, arrange them your way, and pi
 
 TIME
 • World clocks for the cities that matter to you
-• Internet time reference (UTC) with measured delay
+• Precise UTC time, synced online
 • Timer and stopwatch with laps
 • Countdowns to trips, birthdays and deadlines
 • Moon phase, sunrise, sunset and golden hour
