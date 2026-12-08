@@ -11,6 +11,16 @@ if (existsSync(androidRes)) {
   console.log('Android: notification icon added.');
 }
 
+// Android: RevenueCat needs the main screen to use launchMode singleTop, so a purchase confirmed in a
+// banking app returns to Orbit instead of being cancelled.
+const manifest = 'android/app/src/main/AndroidManifest.xml';
+if (existsSync(manifest)) {
+  const text = readFileSync(manifest, 'utf8');
+  const next = text.replace(/android:launchMode="singleTask"/, 'android:launchMode="singleTop"');
+  if (next !== text) writeFileSync(manifest, next);
+  console.log('Android: launch mode set for in-app purchases.');
+}
+
 // iOS: Orbit only uses standard HTTPS, so declare that up front instead of answering
 // the export-compliance question on every upload.
 const plist = 'ios/App/App/Info.plist';

@@ -94,7 +94,7 @@ Tracking: **No, we do not use data for tracking.**
 - Does your app collect or share user data? **Yes, collects. Does not share.**
 - Encrypted in transit? **Yes**
 - Can users request deletion? **Yes**, in the app (Account → Delete account) and on the website.
-- Account deletion URL: `https://my-world-time.com` → sign in → Account → Delete account. If Play Console asks for a page that explains this, use the Privacy page.
+- Account deletion URL: `https://my-world-time.com/delete-account`
 - Data collected:
   - Personal info → **Name**, **Email address**: App functionality, Account management. Optional (the app works without an account).
   - App activity → **Other user-generated content**: App functionality.
