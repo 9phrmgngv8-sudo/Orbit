@@ -10,7 +10,7 @@ Copy and paste these into App Store Connect and Google Play Console. Anything in
 
 | Field | Text |
 |---|---|
-| App name (Apple, max 30) / Title (Google, max 30) | `Orbit: World Clock & Weather` |
+| App name (Apple, max 30) / Title (Google, max 30) | `Orbit: Clock, Weather & More` (28 characters) |
 | Support URL | `https://my-world-time.com/terms` (has the support email) |
 | Privacy policy URL | `https://my-world-time.com/privacy` |
 | Marketing / website | `https://my-world-time.com` |
