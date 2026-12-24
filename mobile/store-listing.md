@@ -27,13 +27,15 @@ Your world at a glance: world clocks, weather, air quality, prayer times, space 
 `world clock,time zone,weather,prayer times,countdown,reminder,dashboard,UV,air quality,moon,ISS,trip`
 
 **Google short description (max 80):**
-World clocks, weather, prayer times and reminders on one personal dashboard.
+Weather, clocks, trips and more: everything you care about, on one dashboard.
 
 **Full description (both stores):**
 
-Orbit is your personal command center: everything you care about, at a glance.
+Orbit is your personal command center, on the web and on your phone. It brings the things you care about most into one beautiful, customizable dashboard: live weather and forecasts, world clocks, a timer and stopwatch, countdowns, a trip planner and much more.
 
-Build a dashboard from the cards you actually use, arrange them your way, and pick a style that suits you: retro, classic, modern, minimal, editorial or terminal, in light or dark mode.
+Every card draws on trusted public sources, so you get clear, up-to-date information at a glance. Track air quality, prayer times, currency rates, gold prices, the space station and the night sky, all in one place.
+
+Choose the cards you want, arrange them your way and pick a style that feels like you: retro, classic, modern, minimal, editorial or terminal, in light or dark mode. Orbit keeps you connected, informed and one step ahead, wherever you are.
 
 TIME
 • World clocks for the cities that matter to you
